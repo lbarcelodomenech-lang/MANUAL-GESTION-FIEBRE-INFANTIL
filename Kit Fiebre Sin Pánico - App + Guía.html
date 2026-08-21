@@ -1,0 +1,504 @@
+
+<!-- saved from url=(0051)file:///C:/Users/Nitropc/Downloads/index%20(4).html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>HTML
+
+
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Fiebre Sin Pánico - App + Guía</title>
+  <style>
+    :root {
+      --bg: #f0f2f5;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --subtext: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #10b981;
+      --border: #e2e8f0;
+      --nav-bg: #f8fafc;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --success-bg: #f0fdf4;
+      --success-border: #22c55e;
+      --success-text: #166534;
+      --warning-bg: #fffbebf1;
+      --warning-border: #f59e0b;
+      --warning-text: #b45309;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --subtext: #cbd5e1;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --accent: #34d399;
+      --border: #334155;
+      --nav-bg: #0f172a;
+      --danger-bg: #450a0a;
+      --danger-border: #dc2626;
+      --danger-text: #fca5a5;
+      --success-bg: #052e16;
+      --success-border: #16a34a;
+      --success-text: #86efac;
+      --warning-bg: #451a03;
+      --warning-border: #d97706;
+      --warning-text: #fde68a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 640px;
+      position: relative;
+    }
+
+    .header {
+      padding: 15px 20px;
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 { font-size: 1.1rem; color: var(--primary); }
+
+    .theme-toggle {
+      background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text);
+    }
+
+    /* Pestañas */
+    .tab-nav {
+      display: flex;
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 6px;
+      background: none;
+      border: none;
+      color: var(--subtext);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tab-content.active { display: flex; }
+
+    /* Formularios */
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--subtext); }
+    input, select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background-color: var(--card-bg); color: var(--text); font-size: 1rem;
+    }
+
+    .btn {
+      background-color: var(--primary); color: white; border: none; padding: 12px;
+      border-radius: 10px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s;
+    }
+    .btn:hover { background-color: var(--primary-hover); }
+
+    .btn-secondary {
+      background-color: #64748b; color: white; border: none; padding: 10px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px;
+    }
+
+    /* Cajas Informativas */
+    .result-box {
+      border-radius: 10px; padding: 15px; margin-top: 15px; border-left: 4px solid; font-size: 0.9rem; line-height: 1.4;
+    }
+    .res-danger { background-color: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .res-success { background-color: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .res-warning { background-color: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+
+    /* Carrusel */
+    .carousel-view { flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .slide-badge { font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 10px; }
+    .slide-title { font-size: 1.2rem; margin-bottom: 15px; }
+    .slide-body { line-height: 1.5; font-size: 0.95rem; }
+    .carousel-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    .dots { display: flex; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--border); }
+    .dot.active { background-color: var(--primary); }
+
+    /* Registro / Logs */
+    .log-list { margin-top: 15px; max-height: 180px; overflow-y: auto; }
+    .log-item {
+      display: flex; justify-content: space-between; padding: 10px;
+      border-bottom: 1px solid var(--border); font-size: 0.85rem;
+    }
+
+    .footer-author {
+      padding: 10px 15px;
+      font-size: 0.7rem;
+      text-align: center;
+      color: var(--subtext);
+      border-top: 1px solid var(--border);
+      background-color: var(--nav-bg);
+    }
+
+    /* MODAL DISCLAIMER LEGAL */
+    .modal-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-box {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 20px;
+      max-height: 85%;
+      overflow-y: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .modal-box h3 { margin-bottom: 10px; color: var(--primary); font-size: 1.1rem; }
+    .modal-box p { font-size: 0.82rem; color: var(--subtext); line-height: 1.4; margin-bottom: 12px; }
+
+    /* INSTALACIÓN WEB APP (PWA HINT) */
+    .install-banner {
+      background-color: #e0f2fe; color: #0369a1; padding: 10px; font-size: 0.75rem; text-align: center; border-bottom: 1px solid var(--border);
+    }
+  </style>
+
+
+
+<div class="app-container">
+  <!-- MODAL DE DESCARGO DE RESPONSABILIDAD -->
+  <div class="modal-overlay" id="disclaimerModal">
+    <div class="modal-box">
+      <h3>⚠️ Aviso Importante y Exención de Responsabilidad</h3>
+      <p>Esta aplicación es una <strong>herramienta exclusivamente educativa e informativa</strong> desarrollada para ofrecer pautas generales sobre el manejo de la fiebre infantil.</p>
+      <p><strong>NO constituye consejo médico, diagnóstico ni prescripción de tratamientos.</strong> Las dosis calculadas son estimaciones basadas en prospectos comerciales estándar y no sustituyen la pauta de su pediatra ni la ficha técnica oficial del medicamento.</p>
+      <p>En caso de duda, empeoramiento o síntomas graves, consulte inmediatamente a un profesional sanitario o acuda a urgencias (112 / 911).</p>
+      <button class="btn" onclick="aceptarDisclaimer()">Acceder al Kit de Emergencia</button>
+    </div>
+  </div>
+
+  <div class="install-banner">
+    📲 <strong>Consejo Hotmart:</strong> Toca el menú de tu navegador y selecciona <em>"Añadir a la pantalla de inicio"</em> para usarla como una App.
+  </div>
+
+  <div class="header">
+    <h1>🌡️ Kit Fiebre Sin Pánico</h1>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab(&#39;triaje&#39;)">🚨 Alertas</button>
+    <button class="tab-btn" onclick="switchTab(&#39;dosis&#39;)">💊 Prospecto</button>
+    <button class="tab-btn" onclick="switchTab(&#39;diario&#39;)">📝 Diario</button>
+    <button class="tab-btn" onclick="switchTab(&#39;carrusel&#39;)">📚 Mitos</button>
+    <button class="tab-btn" onclick="switchTab(&#39;botiquin&#39;)">📦 Botiquín</button>
+  </nav>
+
+  <!-- PESTAÑA 1: SEÑALES DE ALERTA -->
+  <div id="tab-triaje" class="tab-content active">
+    <h2 style="font-size: 1.05rem; margin-bottom: 15px;">Guía de Observación de Síntomas</h2>
+    
+    <div class="form-group">
+      <label>1. Edad del niño/a:</label>
+      <select id="t-edad">
+        <option value="bebe">Menor de 3 meses</option>
+        <option value="lactante">Entre 3 y 6 meses</option>
+        <option value="mayor" selected="">Mayor de 6 meses</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>2. Estado de alerta y comportamiento:</label>
+      <select id="t-animo">
+        <option value="normal">Activo, sonríe e interactúa al bajar la temperatura</option>
+        <option value="decaido">Decaído pero responde y se mantiene alerta</option>
+        <option value="grave">Dificultad para despertarlo, no responde a estímulos</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>3. Respiración y piel:</label>
+      <select id="t-sintomas">
+        <option value="normal">Color de piel y respiración habituales</option>
+        <option value="respira_rapido">Respiración rápida o hundimiento de costillas</option>
+        <option value="petequias">Manchas rojas/moradas que NO desaparecen al presionar</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="evaluarTriaje()">Evaluar Criterios de Alarma</button>
+
+    <div id="triaje-resultado"></div>
+  </div>
+
+  <!-- PESTAÑA 2: CALCULADORA DE DOSIS -->
+  <div id="tab-dosis" class="tab-content">
+    <h2 style="font-size: 1.05rem; margin-bottom: 10px;">Consulta Orientativa de Prospecto</h2>
+    <p style="font-size: 0.78rem; color: var(--subtext); margin-bottom: 15px;">
+      Estimación matemática estándar de peso/dosis según prospectos comerciales generales. <strong>Siga siempre la recomendación de su pediatra.</strong>
+    </p>
+
+    <div class="form-group">
+      <label>Peso corporal (kg):</label>
+      <input type="number" id="peso" placeholder="Ej. 12" step="0.1" min="3">
+    </div>
+
+    <div class="form-group">
+      <label>Medicamento de referencia:</label>
+      <select id="fármaco">
+        <option value="paracetamol">Paracetamol (100 mg/ml)</option>
+        <option value="ibuprofeno_20">Ibuprofeno 2% (20 mg/ml)</option>
+        <option value="ibuprofeno_40">Ibuprofeno 4% (40 mg/ml)</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="calcularDosis()">Ver Estimación</button>
+
+    <div id="dosis-resultado"></div>
+  </div>
+
+  <!-- PESTAÑA 3: DIARIO / REGISTRO -->
+  <div id="tab-diario" class="tab-content">
+    <h2 style="font-size: 1.05rem; margin-bottom: 10px;">Diario Personal de Control</h2>
+    
+    <div class="form-group">
+      <label>Temperatura registrada (°C):</label>
+      <input type="number" id="log-temp" placeholder="Ej. 38.5" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label>Medicación administrada:</label>
+      <select id="log-med">
+        <option value="Ninguna">Solo control (Sin medicación)</option>
+        <option value="Paracetamol">Paracetamol</option>
+        <option value="Ibuprofeno">Ibuprofeno</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="guardarRegistro()">Añadir al Diario</button>
+
+    <div class="log-list" id="logContainer"></div>
+  </div>
+
+  <!-- PESTAÑA 4: CARRUSEL MITOS -->
+  <div id="tab-carrusel" class="tab-content">
+    <div class="carousel-view">
+      <div id="slide-content">
+      <div class="slide-badge">Mito 1 de 5</div>
+      <h3 class="slide-title">¿Altura = Gravedad?</h3>
+      <div class="slide-body">❌ Mito: Cuanto más alta la fiebre, más grave es la enfermedad.<br><br>✅ Verdad: La temperatura no mide la gravedad. Importa la actitud y el estado general del menor.</div>
+    </div>
+      <div class="carousel-controls">
+        <button class="btn" style="width:auto; padding:8px 15px;" id="prevBtn" onclick="prevSlide()" disabled="">Anterior</button>
+        <div class="dots" id="dotsContainer"><div class="dot active"></div><div class="dot "></div><div class="dot "></div><div class="dot "></div><div class="dot "></div></div>
+        <button class="btn" style="width:auto; padding:8px 15px;" id="nextBtn" onclick="nextSlide()">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑA 5: EXTRAS HOTMART (BOTIQUÍN + GUÍA IMPRIMIBLE) -->
+  <div id="tab-botiquin" class="tab-content">
+    <h2 style="font-size: 1.05rem; margin-bottom: 10px;">Botiquín Básico de Fiebre</h2>
+    <div style="font-size: 0.85rem; line-height: 1.5; color: var(--subtext);">
+      <p style="margin-bottom: 10px;"><strong>Imprescindibles para el hogar:</strong></p>
+      <ul style="margin-left: 18px; margin-bottom: 15px;">
+        <li>Termómetro digital de axila (más preciso en niños).</li>
+        <li>Suero de rehidratación oral (evita deshidratación).</li>
+        <li>Jeringas graduadas de recambio para jarabes.</li>
+        <li>Compresas de agua templada (solo para confort).</li>
+      </ul>
+      <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir Resumen para la Nevera</button>
+    </div>
+  </div>
+
+  <div class="footer-author">
+    Plataforma informativa e independiente | Contenido educativo basado en guías pediátricas oficiales.
+  </div>
+</div>
+
+<script>
+  // ACEPTE DISCLAIMER
+  function aceptarDisclaimer() {
+    document.getElementById('disclaimerModal').style.display = 'none';
+  }
+
+  // PESTAÑAS
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    
+    document.getElementById(`tab-${tabId}`).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // MODO NOCTURNO
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
+  }
+
+  // TRIAJE / SEÑALES DE ALERTA
+  function evaluarTriaje() {
+    const edad = document.getElementById('t-edad').value;
+    const animo = document.getElementById('t-animo').value;
+    const sintomas = document.getElementById('t-sintomas').value;
+    const res = document.getElementById('triaje-resultado');
+
+    if (edad === 'bebe' || animo === 'grave' || sintomas === 'petequias') {
+      res.innerHTML = `
+        <div class="result-box res-danger">
+          <strong>🚨 CONSULTA MÉDICA URGENTE RECOMENDADA:</strong><br>
+          Ha seleccionado criterios de alerta prioritarios (bebé menor de 3 meses, alteración clara de la conciencia o manchas que no desaparecen). Acuda a un centro sanitario o llame a emergencias.
+        </div>`;
+    } else if (sintomas === 'respira_rapido' || animo === 'decaido') {
+      res.innerHTML = `
+        <div class="result-box res-warning">
+          <strong>⚠️ VALORACIÓN PRIORITARIA:</strong><br>
+          Se observan signos como dificultad respiratoria o decaimiento. Se aconseja contactar con su centro de salud o pediatra para una valoración profesional.
+        </div>`;
+    } else {
+      res.innerHTML = `
+        <div class="result-box res-success">
+          <strong>✅ CRITERIOS HABITUALES:</strong><br>
+          El estado general descrito es favorable. Mantenga una hidratación adecuada, acompañamiento y observe la evolución del menor.
+        </div>`;
+    }
+  }
+
+  // CALCULADORA DE PROSPECTO
+  function calcularDosis() {
+    const peso = parseFloat(document.getElementById('peso').value);
+    const farmaco = document.getElementById('fármaco').value;
+    const res = document.getElementById('dosis-resultado');
+
+    if (!peso || peso <= 0) {
+      res.innerHTML = `<div class="result-box res-warning">Por favor, introduzca un peso válido en kg.</div>`;
+      return;
+    }
+
+    let ml = 0;
+    let texto = '';
+
+    if (farmaco === 'paracetamol') {
+      ml = (peso * 0.15).toFixed(2);
+      texto = `Estimación teórica de prospecto: <strong>~${ml} ml</strong> por toma (intervalo orientativo de 6-8 horas).`;
+    } else if (farmaco === 'ibuprofeno_20') {
+      ml = (peso / 3).toFixed(2);
+      texto = `Estimación teórica de prospecto: <strong>~${ml} ml</strong> por toma (intervalo orientativo de 8 horas).`;
+    } else if (farmaco === 'ibuprofeno_40') {
+      ml = (peso / 6).toFixed(2);
+      texto = `Estimación teórica de prospecto: <strong>~${ml} ml</strong> por toma (intervalo orientativo de 8 horas).`;
+    }
+
+    res.innerHTML = `
+      <div class="result-box res-success">
+        ${texto}<br>
+        <hr style="margin: 8px 0; border: none; border-top: 1px dashed var(--border);">
+        <small style="font-size:0.75rem;">*Información matemática extraída de las tablas estándar de prospectos. Compruebe la dosis pautada por su médico.</small>
+      </div>`;
+  }
+
+  // REGISTRO
+  const registros = [];
+
+  function guardarRegistro() {
+    const temp = document.getElementById('log-temp').value;
+    const med = document.getElementById('log-med').value;
+    const container = document.getElementById('logContainer');
+
+    if (!temp) return;
+
+    const ahora = new Date();
+    const horaStr = ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    registros.unshift({ hora: horaStr, temp: temp, med: med });
+    document.getElementById('log-temp').value = '';
+
+    container.innerHTML = registros.map(r => `
+      <div class="log-item">
+        <span><strong>${r.hora}</strong> - ${r.temp} °C</span>
+        <span>${r.med}</span>
+      </div>
+    `).join('');
+  }
+
+  // MITOS
+  const slides = [
+    { badge: "Mito 1 de 5", title: "¿Altura = Gravedad?", text: "❌ Mito: Cuanto más alta la fiebre, más grave es la enfermedad.<br><br>✅ Verdad: La temperatura no mide la gravedad. Importa la actitud y el estado general del menor." },
+    { badge: "Mito 2 de 5", title: "¿Convulsiones o Daño?", text: "❌ Mito: Hay que bajarla rápido para evitar daño en el cerebro.<br><br>✅ Verdad: La fiebre es respuesta defensiva. El daño celular por hipertermia solo ocurre sobre los 41.5 °C - 42 °C." },
+    { badge: "Mito 3 de 5", title: "¿Medicar a 37.8 °C?", text: "❌ Mito: Medicar siempre que supere los 37.8 °C.<br><br>✅ Verdad: Se trata la incomodidad o dolor, no el número. Si el menor está activo y cómodo, no requiere antitérmico." },
+    { badge: "Mito 4 de 5", title: "¿Bañar con agua fría?", text: "❌ Mito: Frotar alcohol o usar agua fría la baja rápido.<br><br>✅ Verdad: Es peligroso. Genera tiritona que aumenta la producción interna de calor. Se recomienda ropa ligera y confort ambiental." },
+    { badge: "Mito 5 de 5", title: "¿Urgencias en 1 hora?", text: "❌ Mito: Si no baja a 36.5 °C tras dar el jarabe, ir a urgencias.<br><br>✅ Verdad: Los antitérmicos buscan mejorar el malestar y reducir entre 0.5 °C y 1.5 °C, no normalizar completamente la cifra." }
+  ];
+
+  let currentSlide = 0;
+
+  function renderSlide() {
+    const container = document.getElementById('slide-content');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const s = slides[currentSlide];
+
+    container.innerHTML = `
+      <div class="slide-badge">${s.badge}</div>
+      <h3 class="slide-title">${s.title}</h3>
+      <div class="slide-body">${s.text}</div>
+    `;
+
+    dotsContainer.innerHTML = slides.map((_, i) => `<div class="dot ${i === currentSlide ? 'active' : ''}"></div>`).join('');
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+  }
+
+  function nextSlide() { if (currentSlide < slides.length - 1) { currentSlide++; renderSlide(); } }
+  function prevSlide() { if (currentSlide > 0) { currentSlide--; renderSlide(); } }
+
+  renderSlide();
+</script>
+
+
+</body></html>
